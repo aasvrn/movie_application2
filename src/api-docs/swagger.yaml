@@ -1,0 +1,95 @@
+openapi: 3.0.0
+info:
+  title: Movie API
+  version: 1.0.0
+  description: REST API to manage movies using Express and JSON Server
+servers:
+  - url: http://localhost:8000/api/v1
+paths:
+  /movies:
+    get:
+      summary: Get all movies
+      responses:
+        '200':
+          description: List of movies
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Movie'
+    post:
+      summary: Create a new movie
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Movie'
+      responses:
+        '201':
+          description: Movie created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Movie'
+  /movies/{movieId}:
+    parameters:
+      - in: path
+        name: movieId
+        required: true
+        schema:
+          type: integer
+        description: ID of the movie
+    get:
+      summary: Get a movie by id
+      responses:
+        '200':
+          description: Movie details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Movie'
+        '404':
+          description: Movie not found
+    patch:
+      summary: Update a movie
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Movie'
+      responses:
+        '200':
+          description: Updated movie
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Movie'
+    delete:
+      summary: Delete a movie
+      responses:
+        '200':
+          description: Movie deleted
+components:
+  schemas:
+    Movie:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 7
+        movieName:
+          type: string
+          example: Sherlock Holmes
+        director:
+          type: string
+          example: Franklin
+        rating:
+          type: string
+          example: '10'
+      required:
+        - movieName
+        - director
+        - rating
